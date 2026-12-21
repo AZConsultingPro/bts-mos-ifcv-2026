@@ -231,7 +231,7 @@ function matrix(){
  const who=test?'Le rapporteur vérifie que son compte Google permet de joindre un fichier.':two?'Le chef lit la fiche reçue. Le planificateur modifie la copie. Le contrôleur vérifie chaque déplacement.':'Le chef répartit le travail. Le planificateur saisit. Le contrôleur vérifie. Le rapporteur dépose le PDF.'
  if(test)part=0
  const team='<label>Votre équipe • obligatoire<select name="0" aria-label="Votre équipe" '+(two?'disabled':'')+'><option value="">Choisir E1 à E8</option>'+Array.from({length:8},(_,j)=>'<option '+(o[0]=='E'+(j+1)?'selected':'')+'>E'+(j+1)+'</option>').join('')+'</select></label>'
- let head='<div class="verbar">'+['TEST','V1','V2'].map((x,i)=>pp(['1 • TEST','2 • V1','3 • V2'][i],"switchPlan(\''+x+'\')",x===v?'hot':'')).join('')+'<span id="status">Brouillon sur cet appareil • aucun envoi automatique</span></div>'
+ let head='<div class="verbar">'+['TEST','V1','V2'].map((x,i)=>pp(['1 • TEST','2 • V1','3 • V2'][i],"switchPlan('"+x+"')",x===v?'hot':'')).join('')+'<span id="status">Brouillon sur cet appareil • aucun envoi automatique</span></div>'
  head+='<div class="planhead"><div><strong>'+v+' • '+(test?'10 h 30 à 10 h 45':two?'14 h 25 à 14 h 55':'13 h 30 à 14 h 20')+'</strong><h2>'+label+'</h2><p>'+who+'</p></div><b>'+(test?'Essai sans note':two?'Dépôt de 14 h 55 à 15 h':'Dépôt de 14 h 20 à 14 h 25')+'</b></div>'
  const field=(i,h,eg)=>'<label>'+keys[i]+'<small>'+h+'</small><textarea name="'+i+'" placeholder="'+esc(eg)+'">'+esc(o[i])+'</textarea></label>'
  const sample=()=>(o[0]||'Équipe')+'_'+v+'.pdf'
